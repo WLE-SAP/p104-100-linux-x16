@@ -1,5 +1,7 @@
 # P104-100 Linux x16
 
+Author: [WLE-SAP](https://github.com/WLE-SAP)
+
 把 NVIDIA P104-100（GP104 矿卡、无视频输出）在 **Ubuntu Linux** 上从出厂
 **Gen1 x4** 解锁到 **真·Gen2 x16** 的开机启动链，以及我实测过的驱动/
 Vulkan/游戏环境。
@@ -84,7 +86,7 @@ B 只负责开机解锁；要真正用 GPU 还需要 Linux nvidia 驱动。我�
 `/EFI/ubuntu/grubx64.efi` 和 `grub.cfg` 存在、P104 已插上。
 
 ```bash
-git clone <this-repo> p104-100-linux-x16
+git clone https://github.com/WLE-SAP/p104-100-linux-x16.git p104-100-linux-x16
 cd p104-100-linux-x16
 chmod +x install-boot.sh uninstall-boot.sh check.sh p104-run.sh
 sudo install -m755 p104-run.sh /usr/local/bin/p104-run
