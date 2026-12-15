@@ -1,0 +1,126 @@
+
+=== BEGIN P10x Gen2 V3.19 by bugwr (2026-12-07) (P102 / P104 / P106) ===
+build: V3.19 by bugwr 2026-12-07
+tag: P10XGEN2VER=V3.19
+mode: esp boot (unlock, then start Windows)
+LoadOptions: (none - started by firmware)
+uefi firmware: American Megatrends rev=0x0004028E
+secure boot: 0
+smbios board: ? / ? / ?
+  found P104 (1B87) at 01:00.0
+GPU 01:00.0
+profile: P104/P102 (width + speed)
+iGPU present at 00:02.0 (0x04128086) - detected only, never written
+upstream chain:
+  EP 01:00.0
+  <- 00:01.0  DID=0C018086 class=0x00000604 buses 1-1
+BAR0 already assigned: 0xF6000000
+enabled MEM+MASTER: cmd=0x0006
+BAR0=0x00000000F6000000
+EP 01:00.0 LnkCap=0x00453C41 LnkSta=0x1041 LnkCtl2=0x0001  speed=1 width=x4 (maxspeed=1 maxwidth=x4)
+RP 00:01.0 LnkCap=0x0261AD03 LnkSta=0x5041 LnkCtl2=0x0043  speed=1 width=x4 (maxspeed=3 maxwidth=x16)
+PciIo handles=20 (EP=0 RP=0)  ECAM: mode=1 base=0x0F8000000 bus 0-63
+PEG root=0C018086 (known)  signature=0x6EF8AA78
+  group blocks (read-only, 8 dwords each):
+    g0: 00000000 2A104C62 517DF2CB 0EA00128 81010212 00020000 00000000 6EF8AA78  open
+    g1: 00000000 2A104C62 517DF2CB 0EA00128 81010212 00020000 00000000 6EF8AA78  open
+    g2: 00000000 2A104C62 517DF2CB 0EA00128 81010212 00020000 00000000 EEF8AA78  gated
+    g3: 00000000 2A104C62 517DF2CB 0EA00128 81010212 00020000 00000000 EEF8AA78  gated
+    g4: 00000000 2A104C62 517DF2CB 0EA00128 81010212 00020000 00000000 EEF8AA78  gated
+    g5: 00000000 2A104C62 517DF2CB 0EA00128 81010212 00020000 00000000 EEF8AA78  gated
+    g6: 00000000 2A104C62 517DF2CB 0EA00128 81010212 00020000 00000000 EEF8AA78  gated
+    g7: 00000000 2A104C62 517DF2CB 0EA00128 81010212 00020000 00000000 EEF8AA78  gated
+  candidate signature = 0x6EF8AA78  (g0==g1)
+  target width = x16 (endpoint x4, port x16, 0x504 bits17:16=3)
+  group0 signature=0x6EF8AA78  open
+  group1 signature=0x6EF8AA78  open
+  group2 signature=0x6EF8AA78  gated
+  group3 signature=0x6EF8AA78  gated
+  group4 signature=0x6EF8AA78  gated
+  group5 signature=0x6EF8AA78  gated
+  group6 signature=0x6EF8AA78  gated
+  group7 signature=0x6EF8AA78  gated
+  0x504 = 0x00030000  bits17:16=3
+gated groups: 6 (expected 6 on a gated 1901 board)
+  baseline: 88150=0xE0000195 8814C=0x0B00001B 8B980=0x0200A043 880A8=0x00000001 8C080=0x00000404 LnkCtl2=0x0001 8841C=0x00340500 8872C=0x00000000 8C040=0x20089000 SlotCap=0x000C2580 0x504=0x00030000 0xD0C=0x00000000
+
+t=38ms [0] pre-check (same gates pcie_width_link_cycle uses)
+  0x88150=0xE0000195  need bits7+8 set : PASS  bit29=1
+  0x8814C=0x0B00001B  need bit26==0 : PASS
+  0x8B980=0x0200A043  need bits16..23==0 : PASS
+  0x880A8=0x00000001  config LnkCtl2=0x0001  MATCH
+  0x8C080=0x00000404
+
+t=38ms [0c] originals saved: 0x8C040=0x20089000 0x88150=0xE0000195 0x8B980=0x0200A043 0x8872C=0x00000000 0x8841C=0x00340500 EP LnkCtl2=0x0001
+  normalised 0x8872C: 0x00000000 -> 0x00000006
+  normalised 0x8841C: 0x00340500 -> 0xC0B40D00
+
+t=39ms [0a] pre-arm 0x8C040 = 0x800CD800 (before=0x20089000)
+  rb=0x800CD800
+
+t=59ms [0d] already-stable check: EP Gen1 x4  RP Gen1 x4
+
+t=59ms [1] arm 0x8C040
+  before=0x800CD800
+  wrote=0x80089000 rb=0x80089000  maxwidth=x16
+
+t=80ms [1b] gating probe: one LD with groups closed
+  save bar0=0xF6000000 cmd=0x0006
+  RP LnkCtl before=0x0043
+  RP LnkCtl (LD held) =0x0053
+  RP LnkCtl after=0x0043
+  after LD: bar0=0xF6000000 cmd=0x0006 mmio[8C040]=0x80089000
+  waiting for width...
+  t+0ms LnkSta=0x1041 speed=1 width=x4
+  t+100ms LnkSta=0x1041 speed=1 width=x4
+  t+200ms LnkSta=0x1041 speed=1 width=x4
+  t+300ms LnkSta=0x1041 speed=1 width=x4
+  t+400ms LnkSta=0x1041 speed=1 width=x4
+  t+500ms LnkSta=0x1041 speed=1 width=x4
+  t+600ms LnkSta=0x1041 speed=1 width=x4
+  t+700ms LnkSta=0x1041 speed=1 width=x4
+  t+800ms LnkSta=0x1041 speed=1 width=x4
+EP 01:00.0 LnkCap=0x00453D02 LnkSta=0x1041 LnkCtl2=0x0001  speed=1 width=x4 (maxspeed=2 maxwidth=x16)
+RP 00:01.0 LnkCap=0x0261AD03 LnkSta=0x5041 LnkCtl2=0x0043  speed=1 width=x4 (maxspeed=3 maxwidth=x16)
+  still narrow with groups closed -> board gates the free lanes
+
+t=1280ms [2a] RP LnkCtl = 0x0043  EP LnkCtl = 0x0000
+
+t=1280ms [2b] GPU gasket/aux writes
+  0x88150 = 0xE0000195
+  0x8B980 = 0x0200A043
+  0x88150 = 0xE0000195  bits 0x180 SET
+
+t=1280ms [2] open PEG channel groups (clear bit31)
+  open group2 -> 0x6EF8AA78  readback=0x6EF8AA78
+  open group3 -> 0x6EF8AA78  readback=0x6EF8AA78
+  open group4 -> 0x6EF8AA78  readback=0x6EF8AA78
+  open group5 -> 0x6EF8AA78  readback=0x6EF8AA78
+  open group6 -> 0x6EF8AA78  readback=0x6EF8AA78
+  open group7 -> 0x6EF8AA78  readback=0x6EF8AA78
+
+t=1281ms [3] Link Disable / Detect, attempt 0
+  save bar0=0xF6000000 cmd=0x0006
+  RP LnkCtl before=0x0043
+  RP LnkCtl (LD held) =0x0053
+  RP LnkCtl after=0x0043
+  after LD: bar0=0xF6000000 cmd=0x0006 mmio[8C040]=0x80089000
+  waiting for width...
+  t+0ms LnkSta=0x1101 speed=1 width=x16
+EP 01:00.0 LnkCap=0x00453D02 LnkSta=0x1101 LnkCtl2=0x0001  speed=1 width=x16 (maxspeed=2 maxwidth=x16)
+RP 00:01.0 LnkCap=0x0261AD03 LnkSta=0x5101 LnkCtl2=0x0043  speed=1 width=x16 (maxspeed=3 maxwidth=x16)
+  after LD: 88150=0xE0000195 8814C=0x0B00001B 8B980=0x0200A043 880A8=0x00000001 8C080=0x00001010 LnkCtl2=0x0001 8841C=0xC0B40D00 8872C=0x00000006 8C040=0x80089000 SlotCap=0x000C2580 0x504=0x00030000 0xD0C=0x00000000
+
+t=1581ms [4] Gen2 at current width
+  EP LnkCtl2=0x0022 RP LnkCtl2=0x0042
+  0x8C040=0x80045800 0x8841C=0xC0B40D00 0x8872C=0x00000006
+  t+0ms LnkSta=0x1102 speed=2 width=x16
+
+RESULT: Gen2 x16 achieved
+EP 01:00.0 LnkCap=0x00453D02 LnkSta=0x1102 LnkCtl2=0x0022  speed=2 width=x16 (maxspeed=2 maxwidth=x16)
+RP 00:01.0 LnkCap=0x0261AD03 LnkSta=0xD102 LnkCtl2=0x0042  speed=2 width=x16 (maxspeed=3 maxwidth=x16)
+t=1682ms [LINKSTATE-FINAL] EP 8872C=0x00000006 8841C=0xC0B40D00 8C040=0x80045800 8C080=0x00001010 LnkCap=0x00003D02 LnkSta=0x1102 LnkCtl2=0x0022  Gen2 x16
+t=1682ms [LINKSTATE-FINAL] RP LnkCap=0x0000AD03 LnkSta=0xD102 LnkCtl2=0x0042
+
+VERDICT: width=x16 speed=Gen2 full
+=== END ===

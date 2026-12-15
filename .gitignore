@@ -1,0 +1,13 @@
+# NVIDIA runfile (large, proprietary) and local backups
+NVIDIA-Linux-x86_64-*.run
+NVIDIA-Linux-x86_64-*/
+*.run.backup
+
+# Local backups / test artifacts
+p104-b-backup/
+*.log
+!examples/*.log
+
+# Python
+__pycache__/
+*.pyc
